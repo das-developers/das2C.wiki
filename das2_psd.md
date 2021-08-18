@@ -144,14 +144,15 @@ same as the surrounding regions.
 > 
 > By default `break` is 0.01, though may be changed via this option.
 
-## LIMITATIONS
-  Transforms are always performed over X-offset values if these are provided.
-  If X-offset values are not provided, then transforms are applied to the X 
-  reference values in a packet.  For now, the "time" axis is thus fixed by the
-  form of the input data.  
+## Addendum
 
-**Author** C. Piker
+**Limitations:**  Transforms are always performed over X-offset values if these are provided.
+If X-offset values are not provided, then transforms are applied to the X 
+reference values in a packet.  For now, the "time" axis is thus fixed by the
+form of the input data.  
 
-**See Also** das2_bin_avg, das2_bin_avgsec, das2_ascii and the 
+**Author:** C. Piker
+
+**See Also:** das2_bin_avg, das2_bin_avgsec, das2_ascii and the 
 [das2 docs](https://github.com/das-developers/das2docs) for a general introduction.
 
