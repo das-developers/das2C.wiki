@@ -84,7 +84,7 @@ this period, the "frequency" table of the output stream is not the
 same as the surrounding regions.
 ![Mode change example plot](https://github.com/das-developers/das2C/blob/master/test/das2_psd_1-D.png)
 
-## COMMAND LINE OPTIONS
+## Command line options
 
 **-h,--help**
 > Display help text to standard output and exit.
@@ -97,14 +97,15 @@ same as the surrounding regions.
 > by subtracting the average value from each point.  Use this
 > option to keep the DC component
 
-**-c "DATUM",--cadence="DATUM"**
+**-c "`datum`",--cadence="`datum`"**
 > The display interpolation DATUM that makes sense for waveform
 > data is often way too small for spectrograms.  For streams
 > transformed in <x> a new one of 2x the length of the DFT is
 > emitted.  Use this parameter to override the xTagWidth that
 > would normally be transmitted.
-> Note: A space is required between unit value and the unit
-> string, so this argument will need quotes.
+>
+> Note: *A space is required between unit value and the unit*
+> *string, so this argument will need quotes.*
 
 **-n,--no-skip**
 > Do not skip over input packet *types* that cannot be
@@ -112,23 +113,16 @@ same as the surrounding regions.
 > Individual data packets that cannot be transformed are always
 > skipped.
 
-**-x,--trans-x**
-> A series of <yscan> packets can be equally spaced in either
-> the X or the Y dimension.  By default <yscan>s are assumed to
-> be waveform packets which have a regular Y spacing but
-> irregular X spacing.  Use this option to force all transforms
-> to be over the X dimension.
-
-**-m "ID,DATUM" ,--map "ID,DATUM"**
+**-m `id,datum` ,--map `id,datum`**
 > For <x><y><y> set the packet ID to use when ever a particular
 > sample time is detected.  This allows for consistent packet
 > ID assignment for datasets with variable sample rates and 
 > Thus simpler reduced-resolution cache sets (see 
-> das2_cache_rdr for mor info).  If this option is not selected
-> packet ID are assigned in order base on the detected sample
-> rate in the input stream.
+> [[das2_cache_rdr|das2_cache_rdr]] for more info).  If this option
+> is not selected packet ID are assigned in order base on the
+> detected sample rate in the input stream.
 
-**-j,--max-jitter BREAK**
+**-j,--max-jitter `break`**
 > Only applies to transforms over the X direction.  For
 > X,Y,Y streams, each packet contains one independent value.
 > Due to limited precision in X values, the sampling period may
@@ -139,28 +133,25 @@ same as the surrounding regions.
 > treated as a break in a continuous set of samples, the Jitter
 > Fraction computed for each three points via:
 > ```
->                     FRACTION = |difference(τ₁ , τ₀) / average(τ₁ , τ₀)|
+>   fraction = |difference(τ₁ , τ₀) / average(τ₁ , τ₀)|
 > 
->                  where  τ₀ = x₁ - x₀  and   τ₁ = x₂ - x₁  for any three X
->                  points.
+>  where  τ₀ = x₁ - x₀  and   τ₁ = x₂ - x₁  for any three X points.
 > ```
-> If FRACTION is bigger then BREAK, then the waveform accumlators
-> are cleared and a new waveform accumlation process is started.
-> If FRACITON is BREAK or smaller, it is considered to be simple
+> If `fraction` is bigger then `break`, then the waveform accumulators
+> are cleared and a new waveform accumulation process is started.
+> If `fraction` is `break` or smaller, it is considered to be simple
 > digitization jitter and ignored.
 > 
-> By default BREAK is 0.01, though may be changed via this option.
+> By default `break` is 0.01, though may be changed via this option.
 
-## LIMITATIONS
-  Transforms for input <yscan> packets are always preformed in the Y dimension
-  and *never* cross packet boundaries.  Thus if the LENGTH argument is larger 
-  the number of items in all <yscan> packets, no output is generated.
- 
-  Transforming N <yscan> packets in the X dimension, to N <yscan>s in the 1/X
-  dimension is useful, but not yet supported.
+## Limitations
+  Transforms are always performed over X-offset values if these are provided.
+  If X-offset values are not provided, then transforms are applied to the X 
+  reference values in a packet.  For now, the "time" axis is thus fixed by the
+  form of the input data.  
 
-**AUTHOR** C. Piker
+**Author** C. Piker
 
-**SEE ALSO** das2_bin_avg, das2_bin_avgsec, das2_ascii and the 
+**See Also** das2_bin_avg, das2_bin_avgsec, das2_ascii and the 
 [das2 docs](https://github.com/das-developers/das2docs) for a general introduction.
 
