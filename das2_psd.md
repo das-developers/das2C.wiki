@@ -173,3 +173,4 @@ form of the input data.
 **See Also:** das2_bin_avg, das2_bin_avgsec, das2_ascii and the 
 [das2 docs](https://github.com/das-developers/das2docs) for a general introduction.
 
+**Source:** [das2_psd.c](https://github.com/das-developers/das2C/blob/master/utilities/das2_psd.c)
