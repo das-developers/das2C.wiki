@@ -91,7 +91,7 @@ module is use to determine output units automatically.  In general das2 unit str
 follow [PDS3](https://pds.nasa.gov/datastandards/pds3/standards/sr/Chapter18.pdf)
 conventions, though non SI units are also supported aka:
 ```
-   PSD( samples [V/m] in time [UTC] ) = power [V**2 m**-2 Hz**-1] @ UTC
+   PSD( samples [V/m] in time [UTC] )     = power [V**2 m**-2 Hz**-1] @ UTC
    PSD( pressure [bar] in location [km] ) = power [ bar**2 km ] @ km
 ```
 Other input unit conventions are supported, but output is always in the canonical
