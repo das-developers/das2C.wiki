@@ -84,7 +84,7 @@ this period, the "frequency" table of the output stream is not the
 same as the surrounding regions.
 ![Mode change example plot](https://github.com/das-developers/das2C/blob/master/test/das2_psd_1-D.png)
 
-## Command line options
+## OPTIONS
 
 **-h,--help**
 > Display help text to standard output and exit.
@@ -144,7 +144,7 @@ same as the surrounding regions.
 > 
 > By default `break` is 0.01, though may be changed via this option.
 
-## Limitations
+## LIMITATIONS
   Transforms are always performed over X-offset values if these are provided.
   If X-offset values are not provided, then transforms are applied to the X 
   reference values in a packet.  For now, the "time" axis is thus fixed by the
