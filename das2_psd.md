@@ -89,12 +89,12 @@ same as the surrounding regions.
 The das2 [units](https://github.com/das-developers/das2C/blob/master/das2/node.h)
 module is use to determine output units automatically.  In general das2 unit strings
 follow [PDS3](https://pds.nasa.gov/datastandards/pds3/standards/sr/Chapter18.pdf)
-conventions, though non SI units are also supported aka:
+conventions, though non SI units are also supported.  For example:
 ```
-   PSD( samples [V/m] in time [UTC] )     = power [V**2 m**-2 Hz**-1] @ UTC
+   PSD( samples [V/m] in time [UTC] )     = power [ V**2 m**-2 Hz**-1 ] @ UTC
    PSD( pressure [bar] in location [km] ) = power [ bar**2 km ] @ km
 ```
-Other input unit conventions are supported, but output is always in the canonical
+Various input unit conventions are supported, but output is always in the canonical
 form:
 ```
 A**power_of_A B**power_of_B ... 
