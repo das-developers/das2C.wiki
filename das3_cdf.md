@@ -123,10 +123,10 @@ to a das3 stream prior to writing the CDF output.
 
    ![AutoCDF plot](https://github.com/das-developers/das2C/blob/master/test/das3_cdf_waves.png)
 
-3. Create a PDS archive file. Compression is disabled and records are
+3. Create a CDF-A/PDS archive file. Compression is disabled and records are
    buffered in RAM before writing a single continuous block per variable.
    ```
-   cat my_pds_data.d3b das3_cdf -o my_pds_data.cdf -u -m infinite
+   cat my_pds_data.d3b | das3_cdf -o my_pds_data.cdf -u -m infinite
    ```
 
 ## Addendum
