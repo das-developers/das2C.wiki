@@ -17,5 +17,9 @@ and producing an altered stream on standard output.
 * [[das2_bin_avgsec|das2_bin_avg_sec]] - Stream size reduction by averaging in time bins
 * [[das2_hapi|das2_hapi]] - Stream conversion from das2 to HAPI 1.0 format.
 * [[das2_psd|das2_psd]] - Stream dependent variable conversion via Discrete Fourier Transforms
+* [[das3_csv|das3_csv]] - Stream conversion from das2/das3 to delimited text values
+* [[das3_cdf|das3_cdf]] - Stream conversion from das2/das3 to common data format (CDF) files
+
+
 
 
