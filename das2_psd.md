@@ -1,12 +1,12 @@
 # das2_psd - A power spectral density stream operator
 
-## NAME
+## Name
    das2_psd - Estimate the power spectral density of set of signals using Discrete Fourier Transforms.
 
-## SYNOPSIS
+## Synopsis
    das2_psd \[*options*] `length` `slide_denominator`
 
-## DESCRIPTION
+## Description
 *das2_psd* is a classic Unix filter, reading das2 streams on standard input
 and producing a transformed stream containing power spectral density estimates
 computed using a Discrete Fourier Transform (DFT).  In general for each `length`
@@ -101,7 +101,7 @@ A**power_of_A B**power_of_B ...
 ```
 Where exponentials are dropped for powers of 1.
 
-## OPTIONS
+## Options
 
 **-h,--help**
 > Display help text to standard output and exit.
