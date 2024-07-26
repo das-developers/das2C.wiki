@@ -1,12 +1,12 @@
 # das3_cdf - A network capable das v2 and v3 to CDF writer
 
-## NAME
+## Name
    das3_cdf - Output das v2 and v3 streams as a CDF (Common Data Format) file
 
-## SYNOPSIS
+## Synopsis
    das3_cdf \[*options*] [< DAS_STREAM]
 
-## DESCRIPTION
+## Description
 By default *das3_cdf* reads a das2 or das3 stream from standard input and
 writes a CDF file to standard output.  Unlike other das stream processors
 das3_cdf is *not* a good filter.  It does not start writing ANY output
@@ -53,7 +53,7 @@ examples are:
 Note that if the input is a legacy das2 stream, it is upgraded internally
 to a das3 stream prior to writing the CDF output.
 
-## OPTIONS
+## Options
 **-h,--help**
 > Write this text to standard output and exit.
 
@@ -108,7 +108,7 @@ to a das3 stream prior to writing the CDF output.
 > special values 'inf', 'infinite' or '∞' can be used to only write
 > record data after the stream completes.
 
-## EXAMPLES
+## Examples
 1. Convert a local das stream file to a CDF file.
    ```
    cat my_data.d3b | das3_cdf -o my_data.cdf
