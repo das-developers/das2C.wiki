@@ -57,15 +57,49 @@ to a das3 stream prior to writing the CDF output.
 **-h,--help**
 > Write this text to standard output and exit.
 
-**-t FILE,--template=FILE**
-> Initialize the output CDF with an empty template CDF file first.
-> FILE is not a CDF skeleton, but could be an empty CDF generated
-> from a skeleton file.
+**-l LEVEL,--log=LEVEL**
+> Set the logging level, where LEVEL is one of 'debug', 'info',
+> 'warning', 'error' in order of decreasing verbosity.  All log
+> messages go to the standard error channel, the default is 'info'.
+
+**-m MEGS,--memory=MEGS**
+> To avoid constant writes, das3_cdf buffers datasets in memory
+> until they are 16 MB or larger and then they are written
+> to disk.  Use this parameter to change the threshold.  Using
+> a large value can increase performance for large datasets.  The
+> special values 'inf', 'infinite' or '∞' can be used to only write
+> record data after the stream completes.
+
+-t DIR,--temp-dir=DIR
+> Directory for writing temporary files when run as a command
+> pipeline filter.  Defaults to "$HOME/.dastmp". Ignored if -o is given.
+
+**-a FILE,--auth-toks=FILE**
+> Set the location where server authentication tokens (if any)
+> are saved.  Defaults to HOME/.dasauth
 
 **-i URL,--input=URL**
 > Instead of reading from standard input, read from this URL.
 > To read from a local file prefix it with 'file://'.  Only
 > file://, http:// and https:// are supported.
+
+**-m FILE,--map-vars=FILE**
+> Provide a mapping from automatic variable names to CDF variables
+> The map file has one name pair per line and has pattern:
+>
+>    OUTPUT_NAME = [INPUT_PKTID] INPUT_DIM [INPUT_ROLE]
+> 
+> Only the input dimension name is required, the variable role and
+> packet ID are only needed for streams with repeated dimension names.
+> Remapping variable names is helpful when using template CDFs.
+> A pound symbol, '#', denotes a comment that runs to the end of
+> the line.
+
+**-f,--filter-vars**
+> Only output "data" variables mentioned in the variable map file.
+> Thus a map file with identical input and output names can be used
+> to sub-select das stream inputs.  Support variables needed by the
+> "data" variable are always emitted.
 
 **-o DEST,--output=DEST**
 > Instead of acting as a poorly performing filter, write data
@@ -78,35 +112,20 @@ to a das3 stream prior to writing the CDF output.
 > Don't automatically add certian ITSP meta-data attributes such as
 > 'Data_version' if they are missing.
 
+**-s FILE,--skeleton=CDF_FILE**
+> Initialize the output CDF with an empty skeleton CDF file first.
+> The program "skeletoncdf" providid by the NASA-Goddard can be
+> used to generate a binary CDF skeleton from a text file.
+
 **-r,--remove**
-> Tired of libcdf refusing to overwrite a file?  Use this option
-> with '-o'
-
-**-s DIR,--scratch=DIR**
-> Scratch space directory for writing temporary files when run
-> as a data stream filter.  Ignored if -o is given.
-
-**-l LEVEL,--log=LEVEL**
-> Set the logging level, where LEVEL is one of 'debug', 'info',
-> 'warning', 'error' in order of decreasing verbosity.  All log
-> messages go to the standard error channel, the default is 'info'.
-
-**-c FILE,--credentials=FILE**
-> Set the location where server authentication tokens (if any)
-> are saved.  Defaults to HOME/.dasauth
+> Remove the destination file before writing. By default das3_cdf
+> refuses to overwrite an existing output file.  Use with '-o'.
 
 **-u,-uncompressed**
 > Disables zlib compression.  All variables are written uncompressed
 > This is needed for any CDF files submitted to the Planetary Data
 > system. Per ISTP rules, Epoch variables are not compressed.
 
-**-m MEGS,--memory=MEGS**
-> To avoid constant writes, das3_cdf buffers datasets in memory
-> until they are 16 MB or larger and then they are written
-> to disk.  Use this parameter to change the threshold.  Using
-> a large value can increase performance for large datasets.  The
-> special values 'inf', 'infinite' or '∞' can be used to only write
-> record data after the stream completes.
 
 ## Examples
 1. Convert a local das stream file to a CDF file.
@@ -127,6 +146,20 @@ to a das3 stream prior to writing the CDF output.
    buffered in RAM before writing a single continuous block per variable.
    ```
    cat my_pds_data.d3b | das3_cdf -o my_pds_data.cdf -u -m infinite
+   ```
+
+4. Create and use a template CDF to add meta-data to the output while
+   renaming output variables.
+   
+   Run once to produce metadata and variable mappings:      $ vim my_metadata.skt
+   ```
+   skeletoncdf my_metadata.skt   # produces an empty CDF for use below
+   vim my_varnames.conf
+   ```
+
+   Run as needed to produce output files:
+   ```
+   cat my_data.d2s | das3_cdf -m my_varnames.conf -s my_metadata.cdf -o ./
    ```
 
 ## Addendum
