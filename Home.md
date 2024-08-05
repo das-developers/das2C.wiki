@@ -16,6 +16,7 @@ and producing an altered stream on standard output.
 
 * [[das2_bin_avgsec|das2_bin_avg_sec]] - Stream size reduction by averaging in time bins
 * [[das2_psd|das2_psd]] - Stream dependent variable conversion via Discrete Fourier Transforms
+* [[das3_spice|das3_spice]] - Adding ephemeris and rotating vectors using SPICE kernels
 
 ## Exporters
 The following programs are intended to terminate a processing chain.  They convert das
