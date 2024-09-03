@@ -77,8 +77,8 @@ one of:
 
 By default, any matching input coordinate vectors or data vectors are
 rotated and the original values are *dropped* from the stream. To change
-this behavior use '-k' to "keep" inputs. To only rotate either <coord>
-or <data> values, use '-c' or '-d'.
+this behavior use '-k' to "keep" inputs. To only rotate either &lt;coord&gt;
+or &lt;data&gt; values, use '-c' or '-d'.
 
 Rotation operations will not work for das2 streams because these do not
 have the concept of a geometric vector.  Run das2 streams through das3_vec
