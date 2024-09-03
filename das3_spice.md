@@ -52,7 +52,7 @@ are assumed. The following list of coordinate systems are supported:
 Full names can be used, but just the portion in parenthesis is sufficient.
 
 The output stream will have location values added to each packet. These
-will be defined by adding additional <coord> elements to each <dataset>.
+will be defined by adding additional &lt;coord&gt; elements to each &lt;dataset&gt;.
 The `-E` argument can be given multiple times to add additional location
 coordinates to the stream.
 
