@@ -16,8 +16,8 @@ least one SPICE operation must be provided on the command line.
 
 Three types of operations are supported:
 
-* (-L) Just list meta-kernel information
-* (-E) Add spacecraft location vectors in a given frame
+* (-I) Just print meta-kernel information
+* (-L) Add spacecraft location vectors in a given frame
 * (-R) Rotate vector variables into a new coordinate frame
 
 The last two operations are described in successive sections below.
@@ -26,7 +26,7 @@ The last two operations are described in successive sections below.
 To add location information in a given coordinate FRAME, provide command
 line arguments of the form:
 ```
-   -E [BODY:]OUT_FRAME[,SYSTEM]
+   -L [BODY:]OUT_FRAME[,SYSTEM]
 ```
    
 The BODY is the object whose location is desired.  If omitted das3_spice
@@ -53,7 +53,7 @@ Full names can be used, but just the portion in parenthesis is sufficient.
 
 The output stream will have location values added to each packet. These
 will be defined by adding additional &lt;coord&gt; elements to each &lt;dataset&gt;.
-The `-E` argument can be given multiple times to add additional location
+The `-L` argument can be given multiple times to add additional location
 coordinates to the stream.
 
 ### Rotating Coordinate and Data Vectors
@@ -126,11 +126,11 @@ arc-minutes and arc-seconds.
 > "string".  See the dasStream 3.0 definition document for
 > details.
 
-**-L, --list**
-> An information option. Just print all frames defined in the
-> given meta-kernel to the standard error channel and exit.
+**-I, --info**
+> Just print all frames defined in the given meta-kernel to the
+> standard error channel and exit.
 
-**-E [BODY:]OUT_FRAME[,SYSTEM], --ephem=BODY:OUT_FRAME[,SYSTEM]**
+**-L [BODY:]OUT_FRAME[,SYSTEM], --locate=BODY:OUT_FRAME[,SYSTEM]**
 > Add location data to the stream for the given BODY in the
 > given SPICE frame. BODY may be an integer SPICE body ID code
 > or a text string, and is usually a spacecraft name such as
@@ -152,7 +152,7 @@ arc-minutes and arc-seconds.
 
 2. Add IAU_JUPITER planetocentric coordinates to Juno/Waves streams:
    ```
-   das_reader | das3_spice juno_metakern.tm -E JUNO:IAU_JUPITER,centric
+   das_reader | das3_spice juno_metakern.tm -L JUNO:IAU_JUPITER,centric
    ```
 
 3. Convert TRACERS/MAG data vectors from the any loaded coordiante system
