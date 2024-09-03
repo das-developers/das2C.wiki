@@ -1,4 +1,5 @@
-# das3_spice - Streaming SPICE data injector and manipulator
+# das3_spice
+Streaming SPICE data injector and manipulator
 
 ## Name
    das3_spice - Modify das streams using SPICE kernels
