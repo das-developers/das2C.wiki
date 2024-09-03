@@ -47,7 +47,7 @@ are assumed. The following list of coordinate systems are supported:
 |`(sph)erical`  | [ISO 31-11](https://www.iso.org/standard/64973.html)   r, θ, ϕ  (θ = colat, North pole @ 0°) |
 |`planeto(centric)` | Spherical   r, ϕ, θ' (θ' = lat, +lon to East) |
 |`planeto(detic)`   | Ellipsoidal ϕ, θ',r' (θ' = lat, +lon to East, r' = alt) |
-|`planeto(graphic)  | Ellipsoidal ϕ, θ',r' (θ' = lat, +lon to West, r' = alt) |
+|`planeto(graphic)`  | Ellipsoidal ϕ, θ',r' (θ' = lat, +lon to West, r' = alt) |
 
 Full names can be used, but just the portion in parenthesis is sufficient.
 
