@@ -1,4 +1,3 @@
-# das3_spice
 Streaming SPICE data injector and manipulator
 
 ## Name
