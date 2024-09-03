@@ -17,7 +17,7 @@ least one SPICE operation must be provided on the command line.
 Three types of operations are supported:
 
 * (-I) Just print meta-kernel information
-* (-L) Add spacecraft location vectors in a given frame
+* (-L) Add body (typically spacecraft) location vectors in a given frame
 * (-R) Rotate vector variables into a new coordinate frame
 
 The last two operations are described in successive sections below.
