@@ -44,10 +44,10 @@ are assumed. The following list of coordinate systems are supported:
 |------------|-------------|
 |`(cart)esian`  | Cartesian   x, y, z (the default) |
 |`(cyl)drical`  | [ISO 31-11](https://www.iso.org/standard/64973.html)   ρ, ϕ, z |
-|`(sph)erical`  | [ISO 31-11](https://www.iso.org/standard/64973.html)   r, θ, ϕ  (θ = colat, North pole @ 0°) |
-|`planeto(centric)` | Spherical   r, ϕ, θ' (θ' = lat, +lon to East) |
-|`planeto(detic)`   | Ellipsoidal ϕ, θ',r' (θ' = lat, +lon to East, r' = alt) |
-|`planeto(graphic)`  | Ellipsoidal ϕ, θ',r' (θ' = lat, +lon to West, r' = alt) |
+|`(sph)erical`  | [ISO 31-11](https://www.iso.org/standard/64973.html)   r, θ, ϕ  (θ = colatitude, North pole @ 0°) |
+|`planeto(centric)` | Spherical   r, ϕ, θ' (θ' = latitude, positive longitude to the east) |
+|`planeto(detic)`   | Ellipsoidal ϕ, θ',r' (θ' = latitude, positive longitude to the east, r' = altitude above the geode) |
+|`planeto(graphic)`  | Ellipsoidal ϕ, θ',r' (θ' = latitude, positive longitude to the **west**, r' = altitude above the geode) |
 
 Full names can be used, but just the portion in parenthesis is sufficient.
 
